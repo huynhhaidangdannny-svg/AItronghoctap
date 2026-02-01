@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Website</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px 40px;
+            font-size: 24px;
+            border: none;
+            cursor: pointer;
+            margin: 20px;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+
+        .button:hover {
+            background-color: #45a049;
+        }
+
+        .folder-content {
+            display: none;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #ffffff;
+            width: 100%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+            transition: opacity 0.3s;
+        }
+
+        .folder-content.show {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Styles for Information Folder */
+        #information-folder .content-box {
+            width: 100%;
+            padding: 20px;
+            font-size: 32px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            color: #333;
+            height: 300px;
+            overflow-y: auto;
+
+        }
+
+        /* Styles for Quiz Folder */
+        .quiz-slide {
+            display: none;
+            padding: 32px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .quiz-slide.show {
+            display: block;
+        }
+
+        .quiz-buttons button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .quiz-buttons button:hover {
+            background-color: #45a049;
+        }
+
+        .quiz-buttons button:disabled {
+            background-color: #ddd;
+        }
+
+        /* Feedback */
+        .feedback {
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .correct {
+            background-color: #4CAF50;
+        }
+
+        .incorrect {
+            background-color: #f44336;
+        }
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+            .button {
+                padding: 15px 30px;
+                font-size: 18px;
+            }
+
+            .quiz-slide {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Main Page Buttons -->
+        <button class="button" id="infoButton">Open Information Folder</button>
+        <button class="button" id="quizButton">Open Quiz Folder</button>
+
+        <!-- Information Folder Content -->
+        <div class="folder-content" id="information-folder">
+            <h2>Information</h2>
+            <div class="content-box" id="infoTextBox">
+<p>1. Hỗ trợ học cá nhân hóa</p>
+<p>AI phân tích trình độ và sở thích của học sinh, giúp tùy chỉnh lộ trình học tập.</p>
+<p>Cung cấp các bài học, ôn tập, và tài liệu học phù hợp với nhu cầu cá nhân.</p>
+
+<p>2. Tự động chấm điểm và phản hồi</p>
+<p>AI tự động chấm bài kiểm tra và đưa ra phản hồi ngay lập tức.</p>
+<p>Giúp học sinh nhận ra lỗi và cải thiện nhanh chóng.</p>
+
+<p>3. Trợ lý ảo (Virtual Tutors)</p>
+<p>AI hỗ trợ giải đáp thắc mắc, cung cấp bài tập luyện và giải thích chi tiết.</p>
+<p>Tạo ra môi trường học tập tương tác và linh hoạt hơn.</p>
+
+            </div>
+        </div>
+
+        <!-- Quiz Folder Content -->
+        <div class="folder-content" id="quiz-folder">
+            <!-- Question 1 -->
+            <div class="quiz-slide" id="quiz-slide-1">
+                <h3>AI có thể hỗ trợ học sinh như thế nào trong quá trình học tập?
+</h3>
+                <div>
+                    <input type="radio" id="q1a" name="q1" value="A">
+                    <label for="q1a">Tạo ra bài kiểm tra tự động.
+</label>
+                </div>
+                <div>
+                    <input type="radio" id="q1b" name="q1" value="B">
+                    <label for="q1b">Tự động giải thích bài giảng
+</label>
+                </div>
+                <div>
+                    <input type="radio" id="q1c" name="q1" value="C">
+                    <label for="q1c">Cá nhân hóa lộ trình học tập theo nhu cầu của học sinh.</label>
+                </div>
+                <div class="quiz-buttons">
+                    <button id="nextBtn1">Next</button>
+                </div>
+                <div id="feedback1" class="feedback"></div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="quiz-slide" id="quiz-slide-2">
+                <h3>Ứng dụng của AI trong giáo dục có thể giúp gì cho giáo viên?</h3>
+                <div>
+                    <input type="radio" id="q2a" name="q2" value="A">
+                    <label for="q2a">Tự động chấm bài tập.
+</label>
+                </div>
+                <div>
+                    <input type="radio" id="q2b" name="q2" value="B">
+                    <label for="q2b">Theo dõi sự tiến bộ của học sinh.
+</label>
+                </div>
+                <div>
+                    <input type="radio" id="q2c" name="q2" value="C">
+                    <label for="q2c">Cá nhân hóa phương pháp giảng dạy cho từng học sinh.</label>
+                </div>
+                <div class="quiz-buttons">
+                    <button id="prevBtn2">Previous</button>
+                    <button id="nextBtn2">Next</button>
+                </div>
+                <div id="feedback2" class="feedback"></div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="quiz-slide" id="quiz-slide-3">
+                <h3>Một trong các lợi ích của AI trong giáo dục là gì?</h3>
+                <div>
+                    <input type="radio" id="q3a" name="q3" value="A">
+                    <label for="q3a">Tiết kiệm thời gian giảng dạy và học tập.
+</label>
+                </div>
+                <div>
+                    <input type="radio" id="q3b" name="q3" value="B">
+                    <label for="q3b">Tăng khả năng tiếp cận với các tài nguyên giáo dục.</label>
+                </div>
+                <div>
+                    <input type="radio" id="q3c" name="q3" value="C">
+                    <label for="q3c">Cung cấp thông tin và tài liệu học tập cho học sinh.
+</label>
+                </div>
+                <div class="quiz-buttons">
+                    <button id="prevBtn3">Previous</button>
+                    <button id="nextBtn3">Next</button>
+                </div>
+                <div id="feedback3" class="feedback"></div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="quiz-slide" id="quiz-slide-4">
+                <h3>Một trong những thách thức khi sử dụng AI trong giáo dục là gì?</h3>
+                <div>
+                    <input type="radio" id="q4a" name="q4" value="A">
+                    <label for="q4a">Đảm bảo sự công bằng trong việc áp dụng AI giữa các học sinh.
+</label>
+                </div>
+                <div>
+                    <input type="radio" id="q4b" name="q4" value="B">
+                    <label for="q4b">Quá nhiều công nghệ cần phải học</label>
+                </div>
+                <div>
+                    <input type="radio" id="q4c" name="q4" value="C">
+                    <label for="q4c">Thiếu tài liệu hỗ trợ AI.</label>
+                </div>
+                <div class="quiz-buttons">
+                    <button id="prevBtn4">Previous</button>
+                    <button id="nextBtn4">Next</button>
+                </div>
+                <div id="feedback4" class="feedback"></div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="quiz-slide" id="quiz-slide-5">
+                <h3>AI có thể giúp học sinh trong việc học ngôn ngữ như thế nào?</h3>
+                <div>
+                    <input type="radio" id="q5a" name="q5" value="A">
+                    <label for="q5a">Dịch văn bản giữa các ngôn ngữ khác nhau</label>
+                </div>
+                <div>
+                    <input type="radio" id="q5b" name="q5" value="B">
+                    <label for="q5b">Cung cấp bài học tự động dựa trên cấp độ và khả năng của học sinh.</label>
+                </div>
+                <div>
+                    <input type="radio" id="q5c" name="q5" value="C">
+                    <label for="q5c">Tạo ra môi trường học tập ngữ âm với phản hồi ngay lập tức.</label>
+                </div>
+                <div class="quiz-buttons">
+                    <button id="prevBtn5">Previous</button>
+                    <button id="submitBtn">Submit</button>
+                </div>
+                <div id="feedback5" class="feedback"></div>
+            </div>
+
+            <div id="scoreDisplay" style="display: none;">
+                <h2>Your Score: <span id="finalScore"></span>/5</h2>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Information Folder toggle
+        const infoButton = document.getElementById('infoButton');
+        const informationFolder = document.getElementById('information-folder');
+        infoButton.addEventListener('click', () => {
+            informationFolder.classList.toggle('show');
+        });
+
+        // Quiz Folder toggle
+        const quizButton = document.getElementById('quizButton');
+        const quizFolder = document.getElementById('quiz-folder');
+        quizButton.addEventListener('click', () => {
+            quizFolder.classList.toggle('show');
+            startQuiz();
+        });
+
+        // Quiz logic
+        const slides = document.querySelectorAll('.quiz-slide');
+        let currentSlide = 0;
+
+        const showSlide = (index) => {
+            // Hide all slides
+            slides.forEach((slide) => {
+                slide.classList.remove('show');
+            });
+
+            // Show the selected slide
+            slides[index].classList.add('show');
+        };
+
+        const feedback = (slideIndex, isCorrect) => {
+            const feedbackElement = document.getElementById(`feedback${slideIndex + 1}`);
+            if (isCorrect) {
+                feedbackElement.textContent = 'Correct!';
+                feedbackElement.classList.add('correct');
+                feedbackElement.classList.remove('incorrect');
+            } else {
+                feedbackElement.textContent = 'Incorrect!';
+                feedbackElement.classList.add('incorrect');
+                feedbackElement.classList.remove('correct');
+            }
+        };
+
+        // Handle Next/Previous buttons in the quiz
+        const nextButtonsAll = [
+            document.getElementById('nextBtn1'),
+            document.getElementById('nextBtn2'),
+            document.getElementById('nextBtn3'),
+            document.getElementById('nextBtn4')
+        ];
+
+        const prevButtons = [
+            document.getElementById('prevBtn2'),
+            document.getElementById('prevBtn3'),
+            document.getElementById('prevBtn4'),
+            document.getElementById('prevBtn5')
+        ];
+
+        // Initialize the quiz
+        const startQuiz = () => {
+            showSlide(0);
+        };
+
+        const correctAnswers = {
+            q1: 'C',  // Paris is the correct answer
+            q2: 'B',  // HTML is the correct answer
+            q3: 'B',  // Jupiter is the correct answer
+            q4: 'A',  // Oxygen is the correct answer
+            q5: 'B'   // 4 is the correct answer
+        };
+
+        // Move to the next slide and show feedback
+        nextButtonsAll.forEach((button, idx) => {
+            button.addEventListener('click', () => {
+                const selected = document.querySelector(`input[name="q${idx + 1}"]:checked`);
+                const answer = selected ? selected.value : null;
+
+                if (answer) {
+                    const isCorrect = answer === correctAnswers[`q${idx + 1}`];
+                    feedback(idx, isCorrect);
+                }
+
+                if (currentSlide < slides.length - 1) {
+                    currentSlide++;
+                    showSlide(currentSlide);
+                }
+            });
+        });
+
+        // Move to the previous slide
+        prevButtons.forEach((button, idx) => {
+            button.addEventListener('click', () => {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    showSlide(currentSlide);
+                }
+            });
+        });
+
+        // Handle final quiz submission
+        const submitButton = document.getElementById('submitBtn');
+        submitButton.addEventListener('click', () => {
+            let score = 0;
+
+            // Check all answers
+            for (let i = 1; i <= 5; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const answer = selected ? selected.value : null;
+
+                if (answer === correctAnswers[`q${i}`]) {
+                    score++;
+                }
+            }
+
+            // Show the score
+            document.getElementById('quiz-folder').classList.add('show');
+            document.getElementById('scoreDisplay').style.display = 'block';
+            document.getElementById('finalScore').textContent = score;
+
+            // Hide the quiz slides
+            slides.forEach((slide) => {
+                slide.classList.remove('show');
+            });
+        });
+    </script>
+</body>
+</html>
